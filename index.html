@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>STANDOFF GOLD TAP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader" class="loader">
+  <div class="loader-logo">GOLD</div>
+  <div><span id="loadPercent">0</span>%</div>
+</div>
+
+<div id="app" class="app hidden">
+<header class="top">
+  <div class="title">STANDOFF GOLD TAP</div>
+  <div class="balance"><span id="gold">0</span> GOLD</div>
+</header>
+
+<main class="center">
+  <div class="orb" id="orb">GOLD</div>
+  <div class="energy"><div class="energy-bar"><div id="energyFill"></div></div></div>
+</main>
+
+<section id="boosts" class="panel hidden">
+  <h2>Boosts</h2>
+  <button onclick="buyBoost2x()">⚡ x2 (50 GOLD)</button>
+  <button onclick="buyAutoTap()">🤖 AutoTap (100 GOLD)</button>
+</section>
+
+<section id="withdraw" class="panel hidden">
+  <h2>Withdraw</h2>
+  <input placeholder="Game ID">
+  <input placeholder="Amount GOLD">
+  <button onclick="withdraw()">Send</button>
+  <div id="withdrawStatus"></div>
+</section>
+
+<div id="dailyBonus" class="bonus hidden">
+  <div class="bonus-card">
+    <h3>Daily Bonus</h3>
+    <button onclick="claimBonus()">+10 GOLD</button>
+  </div>
+</div>
+
+<nav class="menu">
+  <button onclick="setScreen('earn',this)" class="active">Earn</button>
+  <button onclick="setScreen('boosts',this)">Boosts</button>
+  <button onclick="openBonus()">Bonus</button>
+  <button onclick="setScreen('withdraw',this)">Withdraw</button>
+</nav>
+</div>
+
+<script src="telegram.js"></script>
+<script src="boosts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
